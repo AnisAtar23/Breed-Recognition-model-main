@@ -1,0 +1,16 @@
+# =============================================================================
+# .gitattributes — Git LFS tracking for large model files
+# =============================================================================
+# Required for Hugging Face Space deployment.
+# Model files are binary blobs too large for regular Git.
+# =============================================================================
+
+# Track all PyTorch model files with LFS
+*.pth filter=lfs diff=lfs merge=lfs -text
+
+# Track ONNX and TFLite exports (if generated)
+*.onnx filter=lfs diff=lfs merge=lfs -text
+*.tflite filter=lfs diff=lfs merge=lfs -text
+
+# Track very large JSON metadata (>50MB) — just in case
+# (current metadata files are small enough for regular Git)

@@ -1,0 +1,20 @@
+# ==============================================================================
+# docker-compose.yml — BreedLens local development
+# ==============================================================================
+
+version: "3.8"
+
+services:
+  breedlens-api:
+    build: .
+    container_name: breedlens-api
+    ports:
+      - "7860:7860"
+    volumes:
+      - ./models:/app/models
+      - ./metadata:/app/metadata
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G
